@@ -1,0 +1,28 @@
+flowchart TD
+    N[n8n authenticated intake] --> A[FastAPI durable acceptance]
+    A --> P[PostgreSQL job and checkpoint]
+    A --> S[Private local storage or S3]
+    A --> I[Decode, limits and local quality screen]
+    I -->|Clearly unusable| X[Reject and request clearer upload]
+    I -->|Readable or borderline| O[Preprocess and MCP OCR]
+    O --> K{Readable?}
+    K -->|One retry permitted| T[Alternate preprocessing]
+    T --> O
+    K -->|Unreadable after allowed retry| X
+    K -->|Yes| E[Two independent evidence-backed extractions]
+    E --> V[Required MCP validations]
+    V --> D[Diagnose typed failure and permitted actions]
+    D --> Q{Guarded route}
+    Q -->|Recoverable| F[Bounded targeted extraction repair]
+    F --> V
+    Q -->|Required verified evidence| B[Persist approved record once via MCP]
+    Q -->|Unresolved| H[Checkpoint and human review]
+    H --> R[Streamlit and review email]
+    R --> C[Authenticated API decision]
+    C -->|Validated approval or reasoned exception| B
+    C -->|Reject| X
+    B --> P
+    B --> J[n8n completion from durable delivery state]
+    J --> G[Google Sheets mirror by document ID]
+    J --> U[Completion or failure email]
+    D -. Safe metadata only .-> L[LangSmith]

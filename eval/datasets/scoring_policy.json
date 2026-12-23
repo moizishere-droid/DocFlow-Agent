@@ -1,0 +1,126 @@
+{
+  "status": "phase02_reference_contract; executable normalization/validators in phase04",
+  "universal": {
+    "unlabeled": "not_scoreable",
+    "absent_printed_field": "null; never substitute derived value",
+    "ambiguous": "human_review; no guessing from desired totals",
+    "currency": "preserve original code; no conversion",
+    "precision": {
+      "PKR": 2,
+      "USD": 2,
+      "GBP": 2,
+      "EUR": 2,
+      "CAD": 2,
+      "KWD": 3,
+      "IDR": 2,
+      "MYR": 2,
+      "JPY": 0,
+      "CLP": 0,
+      "VND": 0,
+      "CHF": 2,
+      "BHD": 3,
+      "OMR": 3,
+      "TND": 3,
+      "AUD": 2
+    },
+    "tax_inclusive": "no addition of included tax; review-only initial scope",
+    "adjustments": "present or uncertain adjustment blocks auto-approval; distinguish observed zero from not observed",
+    "ground_truth": "scorer only, never prompt or vendor enrollment",
+    "precision_scope": "authored fixture examples only; not a runtime allowlist",
+    "currency_reference": {
+      "authority": "SIX ISO 4217 Maintenance Agency",
+      "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "implementation_phase": "04",
+      "policy": "pin dated source and digest; use code and applicable minor unit dynamically; preserve evidence and original currency; unknown, mixed, historical/unsupported or ambiguous currency/locale needs review; never convert or infer from totals"
+    },
+    "document_quality": {
+      "implementation_phase": "03, integrated in 09 and 07",
+      "before_ocr": [
+        "authenticated supported file and actual decode/limits",
+        "severe blur/resolution/contrast/exposure quality triage; calibrate on dev only"
+      ],
+      "after_local_ocr": "when evidence is unusable, permit one eligible alternate preprocessing/OCR retry within existing budget; otherwise request re-upload/reject_unreadable before paid extraction; readable unfamiliar layouts continue",
+      "missingness": "optional absent fields null; readable missing mandatory evidence review; widespread unreadable evidence request clearer input; distinguish system dependency failures from document defects",
+      "metrics": "false rejection of readable receipts, missed unreadable documents, retry outcome, cost/latency and denominator; no universal fixed blur threshold"
+    },
+    "semantic_mapping": {
+      "implementation_phase": "04 schema/evidence contract; 07/11 extraction and pilot",
+      "policy": "map contextual synonyms (item/product/material/description; seller/vendor/merchant; VAT/GST/sales tax; total/amount due only where equivalent) to canonical schema; retain literal OCR span and exact monetary amount; ambiguous meaning or unsupported fields route to review; no keyword-only rejection or guessed values",
+      "limitations": "only verified OCR languages/layouts/currencies are claimed; unfamiliar readable formats are not rejected for layout alone"
+    }
+  },
+  "cohorts": {
+    "pk": {
+      "fields": [
+        "vendor",
+        "date",
+        "currency",
+        "items",
+        "subtotal",
+        "tax",
+        "total"
+      ],
+      "unit_price": "mask if not independently printed; qty>1 metadata price often unprinted",
+      "ocr": "whitespace-stripped references; specify character normalization, no raw WER claim",
+      "limits": "fixed synthetic template, no discount/service/tip labels"
+    },
+    "intl": {
+      "fields": [
+        "vendor",
+        "date",
+        "currency",
+        "items",
+        "subtotal",
+        "tax",
+        "total"
+      ],
+      "subtotal": "mask if tax_included and not printed",
+      "tax_rate": "fraction in annotations; distinguish from Pakistan percent",
+      "locale": "US/UK dot decimal; DE/IT/FR per printed evidence; $ ambiguous without context",
+      "limits": "paired clean/photo variants are one base ID; holdout fonts disjoint, not proven layout-disjoint"
+    },
+    "cord": {
+      "fields": [
+        "available item names",
+        "available item quantity",
+        "available item unit price",
+        "available line amount",
+        "available subtotal",
+        "available tax",
+        "available total",
+        "available discount/service charge"
+      ],
+      "header": "unlabeled vendor/date; extraction-only",
+      "locale": "both dot/comma grouping occur; unresolved ambiguity unscoreable; no forced balancing",
+      "privacy": "quarantined for external processing until human image clearance"
+    },
+    "sroie": {
+      "fields": [
+        "company",
+        "date",
+        "address",
+        "total"
+      ],
+      "status": "quarantined; 30 planned only",
+      "ocr": "mirror transcript truncation risk; do not score OCR",
+      "original_membership": "exclude mirror additional annotations and conflicting duplicates if later cleared"
+    },
+    "controlled": {
+      "fields": "explicit fixture reference and allowed/forbidden routes",
+      "status": "predeclared authored cases, not statistically independent real-world evidence"
+    }
+  },
+  "sampling": {
+    "primary_dev": 100,
+    "golden_from_dev": 20,
+    "primary_heldout_target": 100,
+    "cord_provisional_target": 30,
+    "sroie_quarantined_target": 30,
+    "controlled_heldout_target": 40,
+    "total_target": 200,
+    "max_paid_calls_if_full_comparison": 1000,
+    "llm_project_cap_usd": 6,
+    "evaluation_allocation_usd": 3.4,
+    "freeze_status": "not frozen; owner-approved source/privacy/cost preflight required"
+  }
+}

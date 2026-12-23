@@ -1,0 +1,4 @@
+interface:
+  display_name: "Production-Ready Documentation"
+  short_description: "Maintain evidence-based project documentation"
+  default_prompt: "Use $production-ready-documentation to audit and update this project documentation without changing application behavior."

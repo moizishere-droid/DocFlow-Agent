@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docflow-agent"
+version = "0.1.0"
+description = "Guarded agentic receipt and invoice processing"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel==7.2.0",
+    "pytest==8.4.2",
+    "ruff==0.14.10",
+]
+
+datasets = [
+    "pyarrow==23.0.1",
+    "Pillow==13.0.0",
+]
+
+# Local quality experiment versions verified in the project venv.
+quality = [
+    "numpy==2.3.5",
+    "Pillow==13.0.0",
+]
+
+# Phase 03 selected OCR stack; align PaddleX to avoid the observed 3.8.0 API mismatch.
+# Verified local mobile weight fingerprints are pinned in app/core/ocr.py.
+ocr-paddle = [
+    "paddlepaddle==3.0.0",
+    "paddleocr==3.0.3",
+    "paddlex[ocr]==3.0.3",
+]
+
+ocr-profile = [
+    "psutil==7.2.2",
+]
+
+[tool.setuptools.packages.find]
+include = ["app", "app.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["notebooks", "data", "eval/results"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

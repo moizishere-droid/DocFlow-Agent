@@ -1,0 +1,4 @@
+interface:
+  display_name: "DocFlow-Agent Workflow"
+  short_description: "Run DocFlow milestones with verified evidence"
+  default_prompt: "Use $docflow-agent-workflow to review the current milestone and propose the next phase."

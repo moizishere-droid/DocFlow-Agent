@@ -1,0 +1,44 @@
+# Local Python environments, generated build files and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Local secrets; only the blank example belongs in source control
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+*.p12
+credentials.json
+service-account*.json
+
+# Never commit source documents, raw dataset files or raw evaluation outputs
+/data/*
+!/data/splits/
+/data/splits/*
+!/data/splits/dev_ids.txt
+!/data/splits/test_ids.txt
+!/data/splits/golden_ids.txt
+!/data/splits/vendor_master.csv
+/eval/results/*
+!/eval/results/.gitkeep
+/uploads/
+/storage/
+/logs/
+*.log
+
+# OS-generated files
+.DS_Store
+Thumbs.db

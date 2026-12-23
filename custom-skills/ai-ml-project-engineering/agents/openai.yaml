@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI/ML Project Engineering"
+  short_description: "Research, evaluate, test and ship AI/ML projects"
+  default_prompt: "Use $ai-ml-project-engineering to plan and execute the next approved project milestone."
