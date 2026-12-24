@@ -368,15 +368,100 @@ def make_ocr_report() -> Path:
     return output
 
 
+def make_validation_report() -> Path:
+    directory = ROOT / "eval/results/phase04"
+    data = json.loads((directory / "validation.json").read_text(encoding="utf-8"))
+    ref, mapping, numbers, validators = (
+        data[k] for k in ("currency_reference", "mapping", "numeric", "validation")
+    )
+    lines = [
+        "# Phase 04 - generated development-only validation research",
+        "",
+        "These are authored deterministic tests, not model extraction or approval accuracy.",
+        "",
+        f"- SIX ISO reference publication: {ref['publication_date']}; SHA-256: `{ref['sha256']}`.",
+        f"- Distinct ISO codes: {ref['distinct_codes']}; entries with supported numeric minor units: {ref['numeric_minor_unit_codes']} (not a claim of tested receipt layouts).",
+        f"- Date reference: {data['reference_date']}.",
+        "",
+        "| Experiment | Result |",
+        "|---|---:|",
+        f"| Exact matching (incl. correct unknown abstentions) | {mapping['exact_hits']}/{mapping['count']} |",
+        f"| Contextual label matching (same authored examples) | {mapping['contextual_hits']}/{mapping['count']} |",
+        f"| Reference-driven number examples | {numbers['hits']}/{numbers['count']} |",
+        f"| Expected local-check passes | {validators['correct_pass']}/{validators['expected_pass']} |",
+        f"| Expected blocked cases | {validators['correct_block']}/{validators['expected_block']} |",
+        f"| Designed failure check detected | {validators['expected_failure_check_detected']}/{validators['expected_block']} |",
+        "",
+        "| Fictional dev scenario | Expected local pass | Observed local pass | Intended blocker |",
+        "|---|---|---|---|",
+    ]
+    for row in validators["rows"]:
+        lines.append(
+            f"| {row['scenario']} | {row['expected_local_pass']} | {row['observed_local_pass']} | {row['expected_check'] or 'N/A'} |"
+        )
+    path = directory / "ocr_hint_probe.json"
+    if path.is_file():
+        probe = json.loads(path.read_text(encoding="utf-8"))
+        lines += [
+            "",
+            "## Live selected-OCR hint coverage",
+            "",
+            probe["scope"],
+            "",
+            "| Cohort | Submitted | Screened | Nonempty OCR | Gross total hint | Tax hint | Subtotal hint |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for cohort, group in probe["groups"].items():
+            lines.append(
+                f"| {cohort} | {group['submitted']} | {group.get('screened', 0)} | {group.get('nonempty', 0)} | {group.get('hint_total', 0)} | {group.get('hint_tax', 0)} | {group.get('hint_subtotal', 0)} |"
+            )
+        before_path = directory / "ocr_hint_probe_before.json"
+        if before_path.is_file():
+            before = json.loads(before_path.read_text(encoding="utf-8"))
+            if before["engine"] == probe["engine"] and all(
+                before["groups"][key]["submitted"] == group["submitted"]
+                for key, group in probe["groups"].items()
+            ):
+                lines += [
+                    "",
+                    "Same development subset before/after recognizing standalone labels (hint coverage, not field accuracy):",
+                    "",
+                    "| Cohort | Gross total hint before → after | Tax hint before → after | Subtotal hint before → after |",
+                    "|---|---:|---:|---:|",
+                ]
+                for key, group in probe["groups"].items():
+                    b = before["groups"][key]
+                    lines.append(
+                        f"| {key} | {b.get('hint_total', 0)} → {group.get('hint_total', 0)} | {b.get('hint_tax', 0)} → {group.get('hint_tax', 0)} | {b.get('hint_subtotal', 0)} → {group.get('hint_subtotal', 0)} |"
+                    )
+    else:
+        lines += ["", "Live OCR hint probe pending; no coverage claim."]
+    lines += [
+        "",
+        "Local checks do not authorize approval. Vendor lookup, duplicate check, independent extraction, human review and graph/API integration are separate phases.",
+        f"Paid calls: {data['paid_calls']}; AWS resources created: {data['aws_resources_created']}; held-out used: {data['heldout_used']}.",
+    ]
+    output = directory / "summary.md"
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return output
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ocr", action="store_true", help="Generate the Phase 03 dev OCR summary")
     parser.add_argument("--audit", action="store_true", help="Generate the offline audit summary")
+    parser.add_argument(
+        "--validation", action="store_true", help="Generate Phase 04 validation research"
+    )
     parser.add_argument("--run-id", help="Reserved for later model evaluation reports")
     args = parser.parse_args()
-    if args.ocr and not args.audit and not args.run_id:
+    if args.ocr and not args.audit and not args.validation and not args.run_id:
         print(make_ocr_report().relative_to(ROOT))
-    elif args.audit and not args.run_id and not args.ocr:
+    elif args.audit and not args.run_id and not args.ocr and not args.validation:
         print(make_audit_report().relative_to(ROOT))
+    elif args.validation and not args.run_id and not args.audit and not args.ocr:
+        print(make_validation_report().relative_to(ROOT))
     else:
-        parser.error("Model evaluation reporting is not implemented yet; use --audit or --ocr")
+        parser.error(
+            "Model evaluation reporting is not implemented yet; use --audit, --ocr or --validation"
+        )

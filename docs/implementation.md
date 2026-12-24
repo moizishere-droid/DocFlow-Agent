@@ -1,6 +1,6 @@
 # Implementation and feature development
 
-**Status:** Phase 01 local acceptance passed; Phase 02 offline preparation implemented, with final holdout selection, privacy and cost gates deferred. See the [foundation report](reports/01_foundation_and_baseline.md) and [dataset preparation report](reports/02_dataset_preparation.md). Hosted CI execution is pending at the Milestone 1 gate. Phase 03 is complete locally: matched dev OCR benchmark, conservative quality gate, selected PaddleOCR mobile, one optional resize retry and verification. Later phases and milestone acceptance remain pending. Follow [AGENTS.md](../AGENTS.md) and [proposal](../docflow-agent-proposal.md), Sections 14–16. This guide does not replace their approval gates.
+**Status:** Phase 01 local acceptance passed; Phase 02 offline preparation implemented, with final holdout selection, privacy and cost gates deferred. See the [foundation report](reports/01_foundation_and_baseline.md) and [dataset preparation report](reports/02_dataset_preparation.md). Phase 03 is complete locally and its hosted CI passed. Phase 04 core schema, pinned currency parsing, contextual evidence and deterministic validation are implemented locally; hosted CI for Phase 04 awaits push. Later phases and milestone acceptance remain pending. Follow [AGENTS.md](../AGENTS.md) and [proposal](../docflow-agent-proposal.md), Sections 14–16. This guide does not replace their approval gates.
 
 ## Sequence and deliverables
 
@@ -10,7 +10,7 @@
 | 01 | Weeks 1-2 | Environment, repository and quality checks |
 | 02 | Weeks 1-2 | Verify dataset terms, independent registry seed and early dev vendor eligibility audit; prepare cohort/group manifests, controlled cases and reproducible manifests |
 | 03 | Weeks 1-2 | Complete locally: matched OCR comparison, local quality gate, selected PaddleOCR mobile and bounded resize retry; paid model pilot remains deferred |
-| 04 | Weeks 1-2 | Typed adjustment/tax statuses, reference-driven currency/locale parsing, contextual schema mapping and tested evidence validators/failure types |
+| 04 | Weeks 1-2 | Complete local core: typed adjustment/tax statuses, reference-driven currency/locale parsing, contextual hints and tested source-evidence/financial validators; LLM, vendor/duplicate and routing integration later |
 | 05 | Weeks 1-2 and 5-6 | B1 dev baseline and deterministic replay; B2 in Milestone 3 |
 | 06 | Weeks 3-4 | Seven MCP tools and real-client tests |
 | 07 | Weeks 3-4 | One LangGraph state machine with guarded adaptive tool selection, bounded recovery and evidence verification |

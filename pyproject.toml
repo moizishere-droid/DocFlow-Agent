@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "Guarded agentic receipt and invoice processing"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "pydantic==2.14.4",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -43,6 +45,9 @@ ocr-profile = [
 [tool.setuptools.packages.find]
 include = ["app", "app.*"]
 namespaces = false
+
+[tool.setuptools.package-data]
+"app.core" = ["currency_reference.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

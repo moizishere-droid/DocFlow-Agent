@@ -98,3 +98,16 @@ If the default host port 5432 fails to bind on Windows, set an available local p
 ## Phase 03 local OCR prerequisites (verified locally)
 
 Follow the [Phase 03 detailed report](reports/03_ocr_engine_comparison.md) for verified PowerShell commands and benchmark evidence. Install `.[dev,datasets,quality,ocr-paddle,ocr-profile]` in the venv and run `pip check`. PaddleOCR/PaddleX 3.0.3 and PaddlePaddle 3.0.0 are pinned. Restore official PP-OCRv5 mobile detector and recognizer weights under `data/ocr_cache/paddlex/official_models` or set `DOCFLOW_OCR_MODEL_DIR`; exact SHA-256 values are pinned in `app/core/ocr.py`. No implicit downloads on startup. Tesseract 5.4.0 with `eng` is required only to reproduce its benchmark. Use `python -m eval.ocr_preflight --engine both` to smoke-test and `python -m eval.ocr_selected_check` for the selected local quality/retry verification.
+
+## Phase 04 schema and currency reference
+
+In the project venv, `python -m pip install -e ".[dev,quality]"` installs the pinned Pydantic 2.14.4 core along with local test/image dependencies. `pip check` detects incompatible installed requirements. To reproduce the full local Phase 04 experiment, use the [official SIX List One XML](https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml) dated **2026-09-17**, fetched locally on 2026-12-24, placed at `data/reference/list-one.xml`. Restore the exact pinned version from the owner's local backup if the current download changes. The pin in `app/core/currency_reference.json` records the source, SHA-256 and counts. The application fails closed when the file or fingerprint is missing/mismatched; no network fallback. The official XML is ignored by Git, not redistributed. Unit tests use explicit fictional reference fixtures and do not require the official XML, OCR weights or raw datasets.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.phase04_experiment
+.\.venv\Scripts\python.exe -m eval.phase04_ocr_probe
+.\.venv\Scripts\python.exe eval/make_report.py --validation
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The live probe uses the same existing golden/controlled dev images, cached PaddleOCR weights and no external model service.
